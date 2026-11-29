@@ -219,6 +219,13 @@ Full generated reference:
 | `createAuthenticateMessage` | the challenge, credentials      | `Uint8Array`    | When the server offered only NTLMv1 |
 | `toAuthorizationHeader`     | message bytes                   | `NTLM <base64>` | No                                  |
 
+## Migrating to 1.0
+
+There is nothing to change: 1.0 adds and removes nothing. It marks the API
+as stable. From 1.0, releases follow SemVer strictly, and anything removed or
+changed is first deprecated in a minor release that names the major removing
+it.
+
 ## Contributing
 
 This is a personal project maintained for my own work and is not accepting

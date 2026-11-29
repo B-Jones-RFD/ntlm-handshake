@@ -7,7 +7,8 @@ your behalf, so security reports are taken seriously.
 
 | Version | Supported |
 | ------- | --------- |
-| 0.x     | Yes       |
+| 1.x     | Yes       |
+| 0.x     | No        |
 
 ## Reporting a vulnerability
 

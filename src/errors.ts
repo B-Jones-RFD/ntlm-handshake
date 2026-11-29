@@ -2,10 +2,12 @@ import type { IncomingHttpHeaders } from 'node:http'
 import type { Failure, FailureCode } from './types.js'
 
 /**
- * Raised when a server can't complete an NTLMv2 handshake: it offered no
- * NTLM, sent a malformed challenge, or offered only NTLMv1. Actions convert it
- * into a `PROTOCOL` {@link Failure}. It is exported so its shape can be
- * reused, not because callers of the connection need to catch it.
+ * Thrown by the `./protocol` functions on malformed input: a header with no
+ * NTLM challenge, bytes that are not a type 2 message, or a server that
+ * offered only NTLMv1. The connection's actions never throw it: they turn the
+ * same problems into a `PROTOCOL` {@link Failure}. It is exported from both
+ * `@b-jones-rfd/ntlm-handshake` and `@b-jones-rfd/ntlm-handshake/protocol`,
+ * as one class, so `instanceof NtlmError` works whichever you import.
  */
 export class NtlmError extends Error {
   readonly name = 'NtlmError'
