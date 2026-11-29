@@ -1,6 +1,6 @@
 {
   "name": "@b-jones-rfd/ntlm-handshake",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "NTLMv2-authenticated HTTP requests for Node.js with no dependencies.",
   "private": false,
   "type": "module",
