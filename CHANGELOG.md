@@ -1,5 +1,16 @@
 # @b-jones-rfd/ntlm-handshake
 
+## 1.0.0
+
+### Major Changes
+
+- ba6de80: **1.0: the API is stable.** Nothing is added or removed, and no code changes.
+
+  - **Breaking changes:** none. Upgrade from 0.1.0 by changing the version range.
+  - **Stability:** from 1.0, anything removed or changed is first deprecated in a minor release that names the major removing it.
+  - **`NtlmError` docs:** the summary now says the `./protocol` functions throw it, the actions never do, and one class is exported from both entry points.
+  - **Support:** 1.x is supported; 0.x is not.
+
 ## 0.1.0
 
 ### Minor Changes
