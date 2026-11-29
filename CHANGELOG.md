@@ -1,0 +1,16 @@
+# @b-jones-rfd/ntlm-handshake
+
+## 0.1.0
+
+### Minor Changes
+
+- First release: NTLMv2-authenticated HTTP requests for Node.js, with no dependencies.
+
+  - **`createNtlmConnection(options)`** binds a connection to one NTLM host and account, validates its options at once (`validateNtlmOptions`), and performs no network I/O until a call is made.
+  - **`request`** sends one request with the whole handshake on one socket. `path` resolves against the connection's `url` and must stay on its origin. Bodies go only with the authenticated leg, and `responseType` returns text, bytes or a stream. `probePath` opens the handshake elsewhere, and only `GET` and `HEAD` are retried.
+  - **`testConnection`** proves the credentials work with one authenticated `GET`.
+  - **Results:** every action resolves to a `Result` and never throws. `FailureCode` adds `PROTOCOL` (the server can't do NTLMv2) and `INVALID_REQUEST` (the call was refused before anything was sent) to the standard codes.
+  - **Retry:** opt-in `retry` with exponential backoff, full jitter and `Retry-After`, using `isTransientFailure` by default.
+  - **`@b-jones-rfd/ntlm-handshake/protocol`:** `createNegotiateMessage`, `extractNtlmChallenge`, `parseChallengeMessage`, `createAuthenticateMessage` and `toAuthorizationHeader`, for callers with their own transport. They throw `NtlmError` on malformed input.
+  - **Security:** NTLMv2 only, with no downgrade to NTLMv1. Credentials go only to the connection's origin, and a URL with user info, a caller `Host` header or an off-origin path is refused or dropped.
+  - **New exported types:** `NtlmConnection`, `NtlmConnectionOptions`, `NtlmCredentials`, `RequestOptions`, `RequestAction`, `NtlmResponse`, `TestConnectionOptions`, `TestConnectionAction`, `ActionFactory`, `ConnectionContext`, `RetryOptions`, `Result`, `Success`, `Failure`, `FailureCode` and, from `./protocol`, `NtlmChallenge`.

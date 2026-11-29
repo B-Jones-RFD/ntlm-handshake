@@ -1,0 +1,14 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["src/index.ts", "src/protocol.ts"],
+  "out": "docs",
+  "name": "@b-jones-rfd/ntlm-handshake",
+  "readme": "README.md",
+  "includeVersion": true,
+  "excludeInternal": true,
+  "excludePrivate": true,
+  "categorizeByGroup": true,
+  "navigation": { "includeCategories": true },
+  "treatWarningsAsErrors": false,
+  "cleanOutputDir": true
+}

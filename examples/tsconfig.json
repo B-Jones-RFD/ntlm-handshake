@@ -1,0 +1,17 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    // Examples import each other with .ts so Node can run them directly
+    // (node examples/basic.ts); type stripping does not rewrite .js to .ts.
+    "allowImportingTsExtensions": true,
+    // Examples import the package by name, as a caller would. At runtime that
+    // resolves through package.json exports to dist/; for type-checking it
+    // points at the source, so lint does not depend on a build.
+    "paths": {
+      "@b-jones-rfd/ntlm-handshake": ["../src/index.ts"],
+      "@b-jones-rfd/ntlm-handshake/protocol": ["../src/protocol.ts"]
+    }
+  },
+  "include": [".", "../src"]
+}
